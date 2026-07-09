@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Foods | FoodFlow{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="section-head">
+        <h1>Food Menu</h1>
+    </div>
+    <form class="filter-bar mb-4">
+        <input class="form-control" name="q" value="{{ query }}" placeholder="Search foods or restaurants">
+        <select class="form-select" name="category">
+            <option value="">All categories</option>
+            {% for item in categories %}<option value="{{ item }}" {% if item == category %}selected{% endif %}>{{ item }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-orange"><i class="bi bi-funnel"></i> Filter</button>
+    </form>
+    <div class="row g-4">
+        {% for food in foods %}
+        <div class="col-md-6 col-lg-4">{% include "foods/_card.html" with food=food %}</div>
+        {% empty %}
+        <div class="col-12"><div class="panel text-center">No foods found.</div></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

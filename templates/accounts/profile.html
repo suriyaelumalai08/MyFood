@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load form_tags %}
+{% block title %}Profile | FoodFlow{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="panel text-center">
+                <div class="avatar">{% if user.profile_picture %}<img src="{{ user.profile_picture.url }}" alt="Profile">{% else %}<i class="bi bi-person"></i>{% endif %}</div>
+                <h1 class="h4 mt-3">{{ user.username }}</h1>
+                <p class="text-muted">{{ user.email }}</p>
+                <p><i class="bi bi-phone"></i> {{ user.mobile|default:"No mobile saved" }}</p>
+                <p><i class="bi bi-geo-alt"></i> {{ user.address|default:"No address saved" }}</p>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="panel">
+                <h2 class="h4 fw-bold mb-4">Update Profile</h2>
+                <form method="post" enctype="multipart/form-data" class="stacked-form">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <label class="form-label">{{ field.label }}</label>{{ field|add_class:"form-control" }}
+                        {% for error in field.errors %}<div class="invalid-copy">{{ error }}</div>{% endfor %}
+                    {% endfor %}
+                    <button class="btn btn-orange mt-4">Save Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

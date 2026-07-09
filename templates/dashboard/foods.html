@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container py-5">
+    <div class="section-head"><h1>Foods</h1><a class="btn btn-orange" href="{% url 'dashboard:food_create' %}"><i class="bi bi-plus-lg"></i> Add Food</a></div>
+    <div class="table-responsive panel"><table class="table align-middle">
+        <thead><tr><th>Name</th><th>Restaurant</th><th>Category</th><th>Price</th><th></th></tr></thead>
+        <tbody>{% for food in foods %}<tr><td>{{ food.name }}</td><td>{{ food.restaurant_name }}</td><td>{{ food.category }}</td><td>₹{{ food.price }}</td><td class="text-end"><a class="btn btn-sm btn-outline-dark" href="{% url 'dashboard:food_update' food.id %}">Edit</a> <a class="btn btn-sm btn-outline-danger" href="{% url 'dashboard:food_delete' food.id %}">Delete</a></td></tr>{% endfor %}</tbody>
+    </table></div>
+</section>
+{% endblock %}

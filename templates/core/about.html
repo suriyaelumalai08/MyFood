@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}About | FoodFlow{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="narrow">
+        <h1 class="fw-bold">About FoodFlow</h1>
+        <p class="lead">FoodFlow is a Django redesign of a food delivery time estimation ML project. The trained Random Forest model is kept unchanged and integrated through a dedicated prediction service.</p>
+        <div class="row g-4 mt-3">
+            <div class="col-md-4"><div class="metric">3<span>model inputs</span></div></div>
+            <div class="col-md-4"><div class="metric">MongoDB<span>order history</span></div></div>
+            <div class="col-md-4"><div class="metric">Email<span>login only</span></div></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

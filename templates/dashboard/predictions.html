@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container py-5">
+    <h1 class="fw-bold mb-4">Prediction History</h1>
+    <div class="table-responsive panel"><table class="table align-middle">
+        <thead><tr><th>User</th><th>Food</th><th>Inputs</th><th>Estimated</th><th>Date</th></tr></thead>
+        <tbody>{% for item in predictions %}<tr><td>{{ item.user_email }}</td><td>{{ item.food_name }}</td><td>{{ item.prediction_inputs.weather }}, {{ item.prediction_inputs.vehicle_type }}, {{ item.prediction_inputs.distance }} km</td><td>{{ item.estimated_time }} min</td><td>{{ item.created_at|date:"M d, Y h:i A" }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+</section>
+{% endblock %}

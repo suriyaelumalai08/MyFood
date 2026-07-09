@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container py-5">
+    <h1 class="fw-bold mb-4">Orders</h1>
+    <div class="table-responsive panel"><table class="table align-middle">
+        <thead><tr><th>User</th><th>Food</th><th>Restaurant</th><th>Estimated</th><th>Date</th></tr></thead>
+        <tbody>{% for order in orders %}<tr><td>{{ order.user_email }}</td><td>{{ order.food_name }}</td><td>{{ order.restaurant }}</td><td>{{ order.estimated_time }} min</td><td>{{ order.created_at|date:"M d, Y h:i A" }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+</section>
+{% endblock %}

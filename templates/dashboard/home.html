@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | FoodFlow{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <h1 class="fw-bold mb-4">Admin Dashboard</h1>
+    <div class="row g-4">
+        <div class="col-md-3"><a class="dash-tile" href="{% url 'dashboard:foods' %}"><strong>{{ food_count }}</strong><span>Foods</span></a></div>
+        <div class="col-md-3"><a class="dash-tile" href="{% url 'dashboard:orders' %}"><strong>{{ order_count }}</strong><span>Orders</span></a></div>
+        <div class="col-md-3"><a class="dash-tile" href="{% url 'dashboard:predictions' %}"><strong>{{ prediction_count }}</strong><span>Predictions</span></a></div>
+        <div class="col-md-3"><a class="dash-tile" href="{% url 'dashboard:users' %}"><strong>{{ user_count }}</strong><span>Users</span></a></div>
+    </div>
+</section>
+{% endblock %}

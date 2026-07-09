@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Order {{ food.name }} | FoodFlow{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row g-4 justify-content-center">
+        <div class="col-lg-4">
+            {% include "foods/_card.html" with food=food %}
+        </div>
+        <div class="col-lg-6">
+            <div class="panel">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="brand-mark"><i class="bi bi-shop"></i></div>
+                    <div>
+                        <h1 class="h4 fw-bold mb-0">{{ food.restaurant_name }}</h1>
+                        <p class="text-muted mb-0 small">{{ food.category }}</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-4 mb-4 p-3 rounded" style="background: var(--soft); border: 1px solid var(--line);">
+                    <div class="text-center">
+                        <i class="bi bi-star-fill text-warning fs-5"></i>
+                        <div class="fw-bold">{{ food.rating }}</div>
+                        <small class="text-muted">Rating</small>
+                    </div>
+                    <div class="text-center">
+                        <i class="bi bi-currency-rupee text-orange fs-5"></i>
+                        <div class="fw-bold">{{ food.price }}</div>
+                        <small class="text-muted">Price</small>
+                    </div>
+                    <div class="text-center">
+                        <i class="bi bi-truck text-orange fs-5"></i>
+                        <div class="fw-bold">₹{{ food.delivery_charge }}</div>
+                        <small class="text-muted">Delivery</small>
+                    </div>
+                </div>
+
+                <form method="post" id="orderForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="id_delivery_address">
+                            <i class="bi bi-geo-alt-fill text-orange"></i> Delivery Address
+                        </label>
+                        <textarea name="delivery_address" id="id_delivery_address" class="form-control" rows="3"
+                            placeholder="Enter your full delivery address..." required>{{ form.delivery_address.value|default:'' }}</textarea>
+                        {% for error in form.delivery_address.errors %}
+                            <div class="invalid-copy mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="p-3 rounded mb-4" style="background: var(--soft); border: 1px solid var(--line);">
+                        <p class="mb-1 text-muted small">
+                            <i class="bi bi-magic text-orange"></i>
+                            <strong>Smart Prediction</strong> — Our ML model will automatically pick the best delivery
+                            route and estimate your time based on real-time conditions.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-orange w-100 loading-btn" type="submit">
+                        <i class="bi bi-cpu"></i> Predict My Delivery Time
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

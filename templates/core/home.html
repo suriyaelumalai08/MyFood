@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}FoodFlow | Fast Delivery{% endblock %}
+{% block content %}
+<section class="hero" style="background-image: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.25)), url('{% static "images/food.webp" %}')">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <span class="eyebrow">ML powered delivery estimates</span>
+            <h1>FoodFlow</h1>
+            <p>Order fresh meals and see delivery-time predictions before checkout.</p>
+            <form class="hero-search" action="{% url 'foods:list' %}">
+                <input name="q" class="form-control" placeholder="Search biryani, pizza, dosa...">
+                <button class="btn btn-orange"><i class="bi bi-search"></i> Search</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="section-head">
+        <h2>Popular Foods</h2>
+        <a href="{% url 'foods:list' %}">View all</a>
+    </div>
+    <div class="row g-4">
+        {% for food in foods %}
+        <div class="col-md-6 col-lg-4">{% include "foods/_card.html" with food=food %}</div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="feature-band py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3"><div class="feature"><i class="bi bi-truck"></i><h3>Fast Delivery</h3></div></div>
+            <div class="col-md-3"><div class="feature"><i class="bi bi-cpu"></i><h3>ML Prediction</h3></div></div>
+            <div class="col-md-3"><div class="feature"><i class="bi bi-basket2"></i><h3>Fresh Food</h3></div></div>
+            <div class="col-md-3"><div class="feature"><i class="bi bi-headset"></i><h3>24x7 Support</h3></div></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

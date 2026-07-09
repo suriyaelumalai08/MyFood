@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load form_tags %}
+{% block content %}
+<section class="container py-5">
+    <div class="panel mx-auto narrow">
+        <h1 class="h3 fw-bold">{{ title }}</h1>
+        <form method="post" enctype="multipart/form-data" class="stacked-form">
+            {% csrf_token %}
+            {% for field in form %}<label class="form-label">{{ field.label }}</label>{{ field|add_class:"form-control" }}{% for error in field.errors %}<div class="invalid-copy">{{ error }}</div>{% endfor %}{% endfor %}
+            <button class="btn btn-orange mt-4">Save</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

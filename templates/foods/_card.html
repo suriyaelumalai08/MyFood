@@ -1,0 +1,17 @@
+<div class="food-card">
+    <div class="food-img">
+        {% if food.image %}<img src="/media/{{ food.image }}" alt="{{ food.name }}">{% else %}<div class="placeholder-food"><i class="bi bi-egg-fried"></i></div>{% endif %}
+    </div>
+    <div class="p-3">
+        <div class="d-flex justify-content-between gap-2">
+            <h3>{{ food.name }}</h3>
+            <span class="rating"><i class="bi bi-star-fill"></i> {{ food.rating }}</span>
+        </div>
+        <p class="mb-1 text-muted">{{ food.restaurant_name }}</p>
+        <p class="small mb-2">{{ food.category }} · Delivery ₹{{ food.delivery_charge }}</p>
+        <div class="d-flex justify-content-between align-items-center">
+            <strong>₹{{ food.price }}</strong>
+            <a class="btn btn-sm btn-orange" href="{% url 'orders:create' food.id %}"><i class="bi bi-bag-check"></i> Order</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+{% extends "accounts/auth_base.html" %}
+{% load form_tags %}
+{% block title %}Register | FoodFlow{% endblock %}
+{% block auth_title %}Create account{% endblock %}
+{% block auth_subtitle %}Username is stored, login uses only email{% endblock %}
+{% block auth_content %}
+<form method="post" class="stacked-form">
+    {% csrf_token %}
+    {% for field in form %}
+        <label class="form-label">{{ field.label }}</label>
+        {{ field|add_class:"form-control" }}
+        {% for error in field.errors %}<div class="invalid-copy">{{ error }}</div>{% endfor %}
+    {% endfor %}
+    <button class="btn btn-orange w-100 mt-4" type="submit">Register</button>
+    <p class="text-center mt-3 mb-0">Already registered? <a href="{% url 'accounts:login' %}">Login</a></p>
+</form>
+{% endblock %}
